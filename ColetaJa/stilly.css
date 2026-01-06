@@ -1,0 +1,141 @@
+/* style.css — estilo principal limpo e consistente */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+:root{
+  --bg:#f4f7fb;
+  --primary:#0078d7;
+  --accent:#06b6d4;
+  --muted:#888;
+  --card:#ffffff;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+
+.site-header{
+  background: linear-gradient(90deg, var(--primary) 50%, #00c6a7 100%);
+  color: #fff;
+  padding: 1.6rem 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.site-header .container{display:block;max-width:1200px;margin:0 auto}
+.site-header h1{margin:0;font-size:1.25rem}
+.site-header .subtitle{margin-top:6px;opacity:0.95}
+
+.container{max-width:1200px;margin:0 auto;padding:0 1rem}
+.main-grid{display:flex;gap:1.6rem;margin:1.4rem auto}
+
+.small-toggle a{
+  color: white;
+  text-decoration: none;
+
+}
+.map{
+  flex:2 1 0%;
+  min-width:300px;
+  min-height:420px;
+  background: #eaf6fb;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+  position:relative;
+  overflow:hidden;
+}
+
+/* garantir que o elemento #map ocupe todo o espaço do contêiner .map */
+.map #map, #map{
+  width:100%;
+  height:100%;
+  min-height:420px;
+  display:block;
+}
+
+.map-overlay{
+  position:absolute;
+  left:12px;
+  top:12px;
+  background:rgba(255,255,255,0.98);
+  border-radius:10px;
+  padding:8px 10px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  z-index: 600;
+  font-size:0.95rem;
+}
+.map-overlay .row{display:flex;gap:8px;align-items:center}
+.map-overlay .label{color:var(--muted);font-weight:600}
+.map-overlay .value{font-weight:700}
+
+/* imagem do caminhão que será posicionada sobre o mapa (container do leaflet) */
+.moving-truck{position:absolute;left:0;top:0;width:44px;height:44px;transform:translate(-50%,-50%) rotate(0deg);z-index:650;pointer-events:none;transition:transform 0.4s linear, top 0.4s linear, left 0.4s linear}
+
+.sidebar{
+  flex:1 1 0%;
+  min-width:280px;
+  max-width:360px;
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+  background:#f9fbfd;
+  padding:1.2rem;
+  border-radius:14px;
+  border:1px solid #e0e8f0;
+}
+.card{background:var(--card);border-radius:12px;padding:1.1rem;box-shadow:0 2px 8px rgba(0,0,0,0.04);border:1px solid #f0f0f0;transition:all 0.3s ease}
+.card:hover{box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+.status-card h2{margin:0 0 .8rem 0;color:var(--primary);font-size:1.1rem}
+.stat-row{display:flex;justify-content:space-between;gap:1rem;padding:0.6rem 0}
+.stat-row div{display:flex;flex-direction:column;gap:0.3rem}
+.stat-row .label{font-weight:600;color:#666;font-size:0.9rem}
+.stat-row .value{font-weight:700;color:var(--primary);font-size:1.25rem}
+.controls .control-row{display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap}
+.controls h3{margin:0 0 0.8rem 0;color:var(--primary)}
+.route-list{list-style:none;padding:0;margin:0}
+.route-list li{padding:0.7rem;border-bottom:1px solid #f5f5f5;cursor:pointer;border-radius:6px;transition:all 0.2s ease}
+.route-list li:hover{background:#f8f8f8}
+.route-list li.active{background:#fff;font-weight:600;color:var(--primary);border-left:3px solid var(--primary);padding-left:calc(0.7rem - 3px);box-shadow:0 2px 6px rgba(0,0,0,0.08)}
+.route-card h3{margin:0 0 0.8rem 0;color:var(--primary)}
+.legend-swatch{width:18px;height:10px;border-radius:4px}
+.small{font-size:.85rem;color:var(--muted);text-align:center;margin-top:auto;padding-top:0.8rem;border-top:1px solid rgba(0,0,0,0.06)}
+.error-box{background:#ffeaea;color:#b00;padding:.6rem;border-radius:8px;display:block}
+
+/* quando colapsamos a sidebar, o mapa ocupa tudo */
+.sidebar-collapsed .sidebar{display:none}
+.sidebar-collapsed .main-grid{grid-template-columns:1fr}
+.sidebar-collapsed .map{flex:1 1 100%;min-height:60vh}
+
+/* responsividade */
+@media (max-width:900px){
+  .main-grid{flex-direction:column;padding:0 0 1rem 0}
+  .sidebar{max-width:100%;width:100%}
+  .map{min-height:320px}
+  .map #map{min-height:320px}
+}
+
+@media (max-width:600px){
+  .site-header{padding:1rem}
+  .map{min-height:300px}
+  .map #map{min-height:300px}
+}
+
+/* estilo do ícone de caminhão (divIcon) */
+.truck-icon svg{filter: drop-shadow(0 2px 6px rgba(0,0,0,0.12));}
+
+/* pequenas melhorias visuais */
+button{cursor:pointer;padding:0.6rem 1rem;border-radius:8px;border:0;background:var(--primary);color:#fff;font-weight:600;transition:all 0.2s ease}
+button:hover{background:#0066b3;transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,120,215,0.3)}
+button[disabled]{opacity:.5;cursor:default;transform:none}
+input[type=range]{height:2px}
+
+/* garantir que maps controls fiquem acima */
+.leaflet-control-container{z-index:700}
+
+/* animação de rodas e pulso para o SVG do caminhão */
+.moving .wheel{ transform-origin: center; /* rodas fixas — sem animação */ animation: none !important; }
+
+.moving-truck.moving{ filter: drop-shadow(0 8px 20px rgba(0,0,0,0.18)); transition: transform 0.25s linear; }
+
+/* quando o caminhão estiver chegando, pulse e destaque */
+.moving-truck.arriving{ animation: truck-pulse 1s ease-in-out infinite; }
+@keyframes truck-pulse{ 0%{ transform: translate(-50%,-50%) scale(1); filter: drop-shadow(0 6px 14px rgba(0,0,0,0.12)); } 50%{ transform: translate(-50%,-50%) scale(1.06); filter: drop-shadow(0 10px 26px rgba(217,83,79,0.18)); } 100%{ transform: translate(-50%,-50%) scale(1); filter: drop-shadow(0 6px 14px rgba(0,0,0,0.12)); } }
+
+/* badge 'Chegando' estilo (no sidebar) */
+.pt-status{ padding:2px 6px; border-radius:8px; background:transparent }
+.pt-status[style]{ /* keep inline color but add subtle bg */ background: rgba(0,0,0,0.03); }
